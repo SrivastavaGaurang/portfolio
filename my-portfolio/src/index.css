@@ -1,0 +1,111 @@
+/* src/index.css (New file for global styles and variables) */
+
+:root {
+  /* Neon/Cyberpunk Theme Colors */
+  --primary-color: #00ff88; /* Neon Green */
+  --secondary-color: #64ffda; /* Neon Cyan */
+  --text-primary: #ccd6f6; /* Lightest Text */
+  --text-secondary: #8892b0; /* Secondary Text */
+  --background-dark: #0a0a0a; /* True Black/Darkest Background */
+  --background-card: rgba(16, 33, 62, 0.8); /* Dark Blue/Green Card */
+  --border-color: rgba(0, 255, 136, 0.3);
+  --transition-speed: 0.3s;
+}
+
+body {
+  background-color: var(--background-dark);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- Utility Classes for Hover Effects (Replaces inline onMouseEnter/onMouseLeave) --- */
+
+.card-hover-effect {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+    border-radius: 8px; /* Standardize card borders */
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px var(--border-color);
+    border-color: var(--primary-color) !important;
+}
+
+/* For badges/tags */
+.badge-hover-effect {
+    transition: all var(--transition-speed);
+    cursor: default;
+}
+
+.badge-hover-effect:hover {
+    background: var(--primary-color) !important;
+    color: var(--background-dark) !important;
+    transform: scale(1.1);
+}
+
+/* For outlined buttons (GitHub) */
+.btn-outline-primary-hover {
+    border-color: var(--primary-color); 
+    color: var(--primary-color);
+    transition: all var(--transition-speed);
+}
+.btn-outline-primary-hover:hover {
+    background: var(--primary-color);
+    color: var(--background-dark);
+}
+
+/* For filled buttons (LinkedIn/Contact CTA) */
+.btn-filled-primary-hover {
+    background: var(--primary-color); 
+    color: var(--background-dark);
+    border: none;
+    transition: all var(--transition-speed);
+}
+.btn-filled-primary-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+/* --- Animation Keyframes (Moved from JSX) --- */
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
