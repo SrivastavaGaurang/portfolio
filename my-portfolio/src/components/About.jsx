@@ -157,9 +157,11 @@ const About = ({ personalInfo }) => {
               marginBottom: '30px',
               textAlign: 'justify'
             }}>
-              {personalInfo.description} Proficient in front-end and back-end technologies with expertise in 
-              AI-driven health applications. Strong programming fundamentals with creative problem-solving 
-              skills to develop innovative web solutions that make a real impact.
+              I am a passionate and dedicated full-stack developer, currently pursuing my Master of Computer 
+              Applications (MCA) at Lovely Professional University. I have strong fundamentals in programming 
+              and specialize in both front-end and back-end development, with a keen interest in AI-driven 
+              health applications and IoT-based innovative solutions. I love solving problems creatively and 
+              using technology to build impactful projects that make a real difference.
             </p>
 
             <div style={{
@@ -203,7 +205,7 @@ const About = ({ personalInfo }) => {
                   Location
                 </div>
                 <div style={{ color: '#ccd6f6', fontSize: '0.95rem' }}>
-                  {personalInfo.location}
+                  Gorakhpur, Uttar Pradesh, India
                 </div>
               </div>
 
@@ -332,7 +334,7 @@ const About = ({ personalInfo }) => {
                   Education
                 </div>
                 <div style={{ color: '#ccd6f6', fontSize: '0.95rem' }}>
-                  BCA @ Lovely Professional University
+                  MCA @ Lovely Professional University
                 </div>
               </div>
             </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 const Projects = ({ projects }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(3);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -27,7 +28,21 @@ const Projects = ({ projects }) => {
     };
   }, []);
 
-  const projectIcons = ['🏥', '🛒', '📊'];
+  const projectIcons = ['🏥', '🛡️', '📊', '🚪', '💪', '📝', '🏠'];
+
+  // Show projects based on visibleCount
+  const displayedProjects = projects.slice(0, visibleCount);
+  const hasMoreProjects = visibleCount < projects.length;
+
+  const handleViewMore = () => {
+    setVisibleCount(prevCount => Math.min(prevCount + 3, projects.length));
+  };
+
+  const handleShowLess = () => {
+    setVisibleCount(3);
+    // Smooth scroll to projects section
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section 
@@ -112,7 +127,7 @@ const Projects = ({ projects }) => {
           gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
           gap: '40px'
         }}>
-          {projects.map((project, idx) => (
+          {displayedProjects.map((project, idx) => (
             <div 
               key={project.id}
               onMouseEnter={() => setActiveProject(project.id)}
@@ -311,44 +326,77 @@ const Projects = ({ projects }) => {
           ))}
         </div>
 
-        {/* View More Button */}
-        <div style={{
-          textAlign: 'center',
-          marginTop: '60px',
-          opacity: isVisible ? 1 : 0,
-          transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-          transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s'
-        }}>
-          <button
-            style={{
-              padding: '16px 40px',
-              background: 'transparent',
-              border: '2px solid #a78bfa',
-              borderRadius: '12px',
-              color: '#a78bfa',
-              fontSize: '1rem',
-              fontWeight: '700',
-              cursor: 'pointer',
-              transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-              position: 'relative',
-              overflow: 'hidden'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.background = 'linear-gradient(135deg, #a78bfa, #c084fc)';
-              e.target.style.color = '#0a0a0a';
-              e.target.style.transform = 'translateY(-3px)';
-              e.target.style.boxShadow = '0 10px 30px rgba(167, 139, 250, 0.4)';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.color = '#a78bfa';
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = 'none';
-            }}
-          >
-            View All Projects
-          </button>
-        </div>
+        {/* View More/Show Less Buttons */}
+        {projects.length > 3 && (
+          <div style={{
+            textAlign: 'center',
+            marginTop: '60px',
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+            transition: 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s',
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '20px',
+            flexWrap: 'wrap'
+          }}>
+            {hasMoreProjects && (
+              <button
+                onClick={handleViewMore}
+                style={{
+                  padding: '16px 40px',
+                  background: 'linear-gradient(135deg, #a78bfa, #c084fc)',
+                  border: 'none',
+                  borderRadius: '12px',
+                  color: '#0a0a0a',
+                  fontSize: '1rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                  boxShadow: '0 10px 30px rgba(167, 139, 250, 0.3)'
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.transform = 'translateY(-5px) scale(1.05)';
+                  e.target.style.boxShadow = '0 15px 40px rgba(167, 139, 250, 0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.transform = 'translateY(0) scale(1)';
+                  e.target.style.boxShadow = '0 10px 30px rgba(167, 139, 250, 0.3)';
+                }}
+              >
+                View More Projects ({projects.length - visibleCount} remaining)
+              </button>
+            )}
+            
+            {visibleCount > 3 && (
+              <button
+                onClick={handleShowLess}
+                style={{
+                  padding: '16px 40px',
+                  background: 'transparent',
+                  border: '2px solid #a78bfa',
+                  borderRadius: '12px',
+                  color: '#a78bfa',
+                  fontSize: '1rem',
+                  fontWeight: '700',
+                  cursor: 'pointer',
+                  transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  e.target.style.background = 'rgba(167, 139, 250, 0.1)';
+                  e.target.style.transform = 'translateY(-3px)';
+                  e.target.style.boxShadow = '0 10px 30px rgba(167, 139, 250, 0.2)';
+                }}
+                onMouseLeave={(e) => {
+                  e.target.style.background = 'transparent';
+                  e.target.style.transform = 'translateY(0)';
+                  e.target.style.boxShadow = 'none';
+                }}
+              >
+                Show Less
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       <style>{`

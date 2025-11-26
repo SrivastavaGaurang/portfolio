@@ -29,12 +29,20 @@ const Education = () => {
 
   const education = [
     {
+      degree: "Master of Computer Applications",
+      institution: "Lovely Professional University",
+      location: "Phagwara, IN",
+      cgpa: "In Progress",
+      type: "Master",
+      icon: "🎓"
+    },
+    {
       degree: "Bachelor In Computer Application",
       institution: "Lovely Professional University",
       location: "Phagwara, IN",
-      cgpa: "6.5",
+      cgpa: "6.8",
       type: "Bachelor",
-      icon: "🎓"
+      icon: "🎯"
     },
     {
       degree: "Higher Secondary",
@@ -79,19 +87,19 @@ const Education = () => {
     {
       title: "CTF Competition Participant",
       date: "January 2023",
-      description: "Participated in Capture The Flag cybersecurity competition",
+      description: "Participated in Capture The Flag cybersecurity competition, enhancing practical security and problem-solving skills",
       icon: "🛡️"
     },
     {
       title: "One World Event Participant",
       date: "April 2023",
-      description: "Engaged in cultural exchange and global awareness initiatives",
+      description: "Engaged in cultural exchange and global awareness initiatives, fostering cross-cultural understanding",
       icon: "🌍"
     },
     {
       title: "Google Developer Student Club",
       date: "April 2024",
-      description: "Active member of Google Developer Student Club at Punjab chapter",
+      description: "Active member of Google Developer Student Club at Punjab chapter, collaborating on innovative tech projects",
       icon: "👥"
     }
   ];
@@ -246,7 +254,7 @@ const Education = () => {
                     fontSize: '1rem',
                     fontWeight: '700'
                   }}>
-                    CGPA: {edu.cgpa}
+                    {edu.cgpa === "In Progress" ? "In Progress" : `CGPA: ${edu.cgpa}`}
                   </div>
                 </div>
 
